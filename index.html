@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Integration Calculator</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 500px; margin: 50px auto; padding: 20px; box-shadow: 0 0 10px rgba(0,0,0,0.1); border-radius: 8px; }
+        input, button { width: 100%; padding: 10px; margin: 10px 0; box-sizing: border-box; }
+        button { background-color: #007BFF; color: white; border: none; cursor: pointer; }
+        button:hover { background-color: #0056b3; }
+        #result { font-weight: bold; margin-top: 15px; background: #e9ecef; padding: 10px; border-radius: 4px; }
+    </style>
+</head>
+<body>
+    <h2>Integration Calculator (x² - 5x + 6)</h2>
+    <label>Lower Boundary (a):</label>
+    <input type="number" id="lower" value="1">
+    <label>Upper Boundary (b):</label>
+    <input type="number" id="upper" value="2">
+    <button onclick="calculate()">Calculate Area</button>
+    <div id="result">Result will appear here.</div>
+
+    <script>
+        function F(x) {
+            return (Math.pow(x, 3) / 3) - (5 * Math.pow(x, 2) / 2) + (6 * x);
+        }
+        function calculate() {
+            let a = parseFloat(document.getElementById('lower').value);
+            let b = parseFloat(document.getElementById('upper').value);
+            let area = F(b) - F(a);
+            document.getElementById('result').innerText = "Area = " + area.toFixed(3) + " unit²";
+        }
+    </script>
+</body>
+</html>
